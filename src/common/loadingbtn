@@ -1,0 +1,88 @@
+/* styles */
+// import styles from './styles.module.scss'
+
+/* third lib */
+import { LoadingButton } from '@mui/lab'
+import { CircularProgress, IconButton, Tooltip } from '@mui/material'
+import classNames from 'classnames'
+import { useState } from 'react'
+
+/** local components & methods */
+
+export default (props: {
+    title?: string
+    component?: string
+    className?: Types.ClassValue
+    children?: React.ReactNode
+    size?: 'large' | 'small'
+    disabled?: boolean
+    iconButton?: boolean
+    color?:
+        | 'inherit'
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'error'
+        | 'info'
+        | 'warning'
+    endIcon?: React.ReactNode
+    startIcon?: React.ReactNode
+    variant?: 'text' | 'outlined' | 'contained'
+    onClick?(): Promise<void>
+}) => {
+    const {
+        color,
+        component,
+        children,
+        disabled,
+        onClick = () => {},
+        startIcon,
+        endIcon,
+        variant,
+        iconButton,
+    } = props
+    const [loading, setLoading] = useState(false)
+
+    return (
+        <Tooltip arrow title={props.title}>
+            {iconButton ? (
+                <IconButton
+                    className={classNames(props.className)}
+                    disabled={loading || disabled}
+                    onClick={async () => {
+                        setLoading(true)
+                        await onClick()
+                        setLoading(false)
+                    }}
+                    color={color}
+                >
+                    {loading ? (
+                        <CircularProgress
+                            style={{ width: '1.5rem', height: '1.5rem' }}
+                        />
+                    ) : (
+                        children
+                    )}
+                </IconButton>
+            ) : (
+                <LoadingButton
+                    component={component as 'label'}
+                    className={classNames(props.className)}
+                    loading={loading}
+                    color={color}
+                    disabled={disabled}
+                    onClick={async () => {
+                        setLoading(true)
+                        await onClick()
+                        setLoading(false)
+                    }}
+                    startIcon={startIcon}
+                    endIcon={endIcon}
+                    variant={variant}
+                >
+                    {children}
+                </LoadingButton>
+            )}
+        </Tooltip>
+    )
+}
