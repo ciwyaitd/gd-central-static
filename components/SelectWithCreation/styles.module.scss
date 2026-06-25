@@ -1,0 +1,11 @@
+.selectAndTextField {
+    :global {
+        .MuiFilledInput-root {
+            padding-bottom: 0 !important;
+        }
+
+        .MuiFilledInput-input {
+            padding: 0.5rem !important;
+        }
+    }
+}

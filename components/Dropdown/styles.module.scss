@@ -1,0 +1,15 @@
+.dropdown {
+    :global {
+        .MuiPopover-paper {
+            display: flex;
+            flex-direction: column;
+            max-height: 50vh;
+        }
+    }
+}
+
+button.item {
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    text-align: left;
+}

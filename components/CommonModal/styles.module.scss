@@ -1,0 +1,44 @@
+div.commonModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 130;
+}
+
+div.content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    height: 80vh;
+    padding: 1.25rem 2rem;
+    outline: none;
+    overflow: hidden;
+    // border: 0.125rem solid $pewter;
+    // background: $black;
+    // background-image: url('../../assets/images/bg.jpg') !important;
+    // background-size: auto 70%;
+    // background-repeat: no-repeat;
+    // background-position: center 60%;
+}
+
+button.closeBtn {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+h3.title {
+    font-size: 2rem;
+    margin-bottom: 1.25rem;
+}
+
+.btnGroup {
+    display: flex;
+    margin-top: 1rem;
+    justify-content: flex-end;
+
+    button {
+        margin-left: 1rem;
+    }
+}

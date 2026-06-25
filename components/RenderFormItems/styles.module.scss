@@ -1,0 +1,47 @@
+div.formItem {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    margin-bottom: 1.25rem;
+
+    label {
+        font-size: 1.125rem;
+        margin-bottom: 0.125rem;
+        font-weight: $font-medium;
+        opacity: 0.9;
+    }
+
+    :global {
+        .MuiFilledInput-root {
+            padding: 0;
+            background-color: transparent;
+        }
+
+        .MuiFilledInput-input {
+            padding: 0.5rem;
+        }
+
+        .ql-formats {
+            margin-right: 0 !important;
+        }
+
+        .MuiNativeSelect-select option {
+            padding: 0 0.2rem;
+        }
+    }
+}
+
+hr + div.formItem {
+    margin-top: 0.5rem;
+}
+
+div.error {
+    :global {
+        .MuiInputBase-root {
+            background-color: rgba(244, 67, 54, 0.15);
+        }
+    }
+}
+
+.fieldComponent {
+    background-color: $white;
+}
